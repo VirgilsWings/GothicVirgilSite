@@ -1,0 +1,270 @@
+﻿/* ---------- ROOT TOKENS (more goth) ---------- */
+:root {
+    --ember: #ff613a;
+    --burnt: #b84200;
+    --charcoal: #0a0a0a;
+    --ink: #111111;
+    --parchment: #eaddc7;
+    --gold: #ffb15e;
+    --blood: #8b0000;
+    --serif-display: 'Cinzel', serif;
+    --serif-body: 'Crimson Text', serif;
+}
+
+/* ---------- RESET ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--charcoal);
+    color: var(--parchment);
+    font-family: var(--serif-body);
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: color .3s;
+}
+
+    a:hover {
+        color: var(--ember);
+    }
+
+/* ---------- BANNER ---------- */
+.banner {
+    position: relative;
+    height: 60vh;
+    min-height: 400px;
+    overflow: hidden;
+}
+
+#banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.5) contrast(1.1);
+}
+
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.banner-title {
+    font-family: var(--serif-display);
+    font-size: clamp(4rem,10vw,8rem);
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: var(--ember);
+    text-shadow: 0 0 20px rgba(0,0,0,.8);
+}
+
+.banner-tag {
+    font-size: 1.4rem;
+    font-style: italic;
+    opacity: .9;
+    margin-top: .5rem;
+}
+
+/* ---------- NAV ---------- */
+.goth-nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1.5rem 1rem;
+    background: var(--ink);
+    border-bottom: 1px solid var(--burnt);
+}
+
+    .goth-nav a {
+        font-family: var(--serif-display);
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        position: relative;
+    }
+
+        .goth-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--ember);
+            transition: width .3s;
+        }
+
+        .goth-nav a:hover::after {
+            width: 100%;
+        }
+
+/* ---------- SECTIONS ---------- */
+.sect {
+    padding: 5rem 2rem;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.sect-title {
+    font-family: var(--serif-display);
+    font-size: clamp(2.5rem,5vw,4rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.masonry {
+    column-count: 3;
+    column-gap: 1.5rem;
+}
+
+@media(max-width:900px) {
+    .masonry {
+        column-count: 2;
+    }
+}
+
+@media(max-width:500px) {
+    .masonry {
+        column-count: 1;
+    }
+}
+
+.card {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+    background: var(--ink);
+    border: 1px solid rgba(255,177,94,.2);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform .4s,box-shadow .4s;
+}
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(255,97,58,.3);
+    }
+
+    .card img {
+        width: 100%;
+        display: block;
+    }
+
+.caption {
+    padding: 1rem 1.2rem;
+    font-size: 1rem;
+    font-style: italic;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    font-size: .9rem;
+    opacity: .6;
+    letter-spacing: .5px;
+}
+
+/* ====== LIGHT-BOX ====== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(14,14,14,.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+    z-index: 999;
+}
+
+    .lightbox.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    .lightbox img {
+        max-width: 90vw;
+        max-height: 90vh;
+        box-shadow: 0 0 25px rgba(255,97,58,.6);
+        border: 1px solid var(--ember);
+    }
+
+.lb-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: var(--parchment);
+    font-size: 2rem;
+    cursor: pointer;
+}
+/* -------- Japanese font (artwork page) -------- */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+
+body[lang="ja"] {
+    font-family: 'Noto Sans JP',sans-serif;
+}
+
+    body[lang="ja"] .hero-title,
+    body[lang="ja"] .sect-title,
+    body[lang="ja"] .caption {
+        font-family: 'Noto Sans JP',serif;
+    }
+.lang-toggle {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 200;
+}
+/* -------- chrome EN/JP toggle -------- */
+.lang-chrome {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 200;
+}
+
+.chrome-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+    font-family: 'Orbitron',sans-serif;
+    letter-spacing: 1px;
+    color: #c0c9a6; /* champagne text */
+    background: #130c0c; /* wine-black */
+    border-top: 1px solid #e0c9a6; /* highlight */
+    border-left: 1px solid #e0c9a6;
+    border-right: 1px solid #5a2a2a; /* shadow */
+    border-bottom: 1px solid #5a2a2a;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+    .chrome-btn:hover {
+        background: #ff4d00;
+        color: #130c0c; /* molten orange on hover */
+    }
+
+body[lang="ja"] .chrome-btn {
+    background: #004880;
+    color: #c0c9a6;
+}
+/* navy when JP active */

@@ -1,0 +1,98 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title data-text="Virgil — Game Design">Virgil — Game Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="gamedesign.css" />
+</head>
+<body>
+    <!-- fake Windows title-bar -->
+    <div class="title-bar">
+        <span class="tb-text" data-text="Virgil - Game Design">Virgil - Game Design</span>
+        <div class="tb-btns">
+            <span class="tb-btn" data-text="_">_</span>
+            <span class="tb-btn" data-text="□">□</span>
+            <span class="tb-btn" data-text="✕">✕</span>
+        </div>
+    </div>
+
+    <!-- monochrome nav -->
+    <nav class="goth-nav">
+        <a href="index.html" data-text="Artwork">Artwork</a>
+        <a href="gamedesign.html" class="active" data-text="Game Design">Game Design</a>
+    </nav>
+
+    <!-- dithered hero -->
+    <header class="crt-header">
+        <img id="banner-img" src="img/gamebanner.png" alt="Banner">
+        <h1 class="crt-title" data-text="GAME DESIGN">GAME DESIGN</h1>
+        <p class="crt-sub" data-text="early-windows graveyard">early-windows graveyard</p>
+        <div class="filter-toggle">
+            <label class="chrome-toggle">
+                <input type="checkbox" id="filterCheck" checked>
+                <span data-text="FILTER">FILTER</span>
+            </label>
+        </div>
+        <!-- top-right chrome toggle -->
+        <div class="lang-chrome">
+            <button id="langBtn" class="chrome-btn" data-text="EN">EN</button>
+        </div>
+    </header>
+
+    <!-- crunchy grid -->
+    <section class="crunch-grid">
+        <!-- items injected by games.js -->
+    </section>
+
+    <footer class="crt-foot">
+        <span data-text="FORGED IN 4-BIT PURGATORY">FORGED IN 4-BIT PURGATORY</span> © <span id="year"></span> WINGEDVENUSPROJECT
+    </footer>
+
+    <script src="gamedesign.js"></script>
+    <script>
+        /* ====== LANGUAGE TOGGLE ====== */
+        const JP = {
+            'Virgil - Game Design': 'ヴィルジル - ゲームデザイン',
+            '_': '＿',
+            '□': '□',
+            '✕': '✕',
+            'Artwork': 'アートワーク',
+            'Game Design': 'ゲームデザイン',
+            'GAME DESIGN': 'ゲームデザイン',
+            'early-windows graveyard': '初期Windowsの墓場',
+            'Banner': 'バナー',
+            'FILTER': 'フィルター',
+            'EN': 'JP',
+            'FORGED IN 4-BIT PURGATORY': '4ビットの煉獄で鍛造',
+            /* add more keys if you add more text later */
+        };
+
+        const btn = document.getElementById('langBtn');
+        const html = document.documentElement;
+        let current = localStorage.getItem('lang') || 'en';
+
+        function applyLang(lang) {
+            html.lang = lang;
+            btn.textContent = lang === 'ja' ? 'JP' : 'EN';
+            document.querySelectorAll('[data-text]').forEach(el => {
+                const key = el.dataset.text;
+                el.textContent = (lang === 'ja' && JP[key]) ? JP[key] : el.dataset.en;
+            });
+            localStorage.setItem('lang', lang);
+        }
+
+        /* mark original English once */
+        document.querySelectorAll('[data-text]').forEach(el => el.dataset.en = el.textContent);
+
+        btn.addEventListener('click', () => {
+            current = current === 'en' ? 'ja' : 'en';
+            applyLang(current);
+        });
+
+        /* initial load */
+        applyLang(current);
+    </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title data-text="Virgil — Gothic Canvas">Virgil — Gothic Canvas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com " />
+    <link rel="preconnect" href="https://fonts.gstatic.com " crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400 ;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="banner">
+        <img id="banner-img" src="img/banner.png" alt="Banner" />
+        <div class="banner-overlay">
+            <h1 class="banner-title" data-text="Winged Venus Project">Winged Venus Project</h1>
+            <p class="banner-tag" data-text="The Loneliest God In The Universe">The Loneliest Wings In The Universe</p>
+        </div>
+        <!-- top-right chrome toggle -->
+        <div class="lang-chrome">
+            <button id="langBtn" class="chrome-btn" data-text="EN">EN</button>
+        </div>
+    </header>
+
+    <nav class="goth-nav">
+        <a href="index.html" class="active" data-text="Artwork">Artwork</a>
+        <a href="gamedesign.html" data-text="Game Design">Game Design</a>
+    </nav>
+
+    <section id="artwork" class="sect">
+        <h2 class="sect-title" data-text="Artwork">Artwork</h2>
+        <div class="masonry art-masonry"></div>
+    </section>
+
+    <footer>
+        <p data-text="© WINGEDVENUSPROJECT | Crafted with each and every feather">© <span id="year"></span> WINGEDVENUSPROJECT &nbsp;|&nbsp; Crafted with each and every feather</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- ====== LIGHT-BOX LOGIC ====== -->
+    <script>
+        /* build the overlay once */
+        const box = document.createElement('div');
+        box.className = 'lightbox';
+        box.innerHTML = `<span class="lb-close" data-text="&times;">&times;</span><img>`;
+        const boxImg = box.querySelector('img');
+        document.body.appendChild(box);
+
+        /* click any card → show light-box */
+        document.querySelectorAll('.art-masonry .card img').forEach(img => {
+            img.addEventListener('click', () => {
+                boxImg.src = img.src;
+                box.classList.add('active');
+            });
+        });
+
+        /* three ways out */
+        box.querySelector('.lb-close').onclick = closeBox;
+        box.onclick = e => { if (e.target === box) closeBox(); };
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBox(); });
+
+        function closeBox() { box.classList.remove('active'); }
+    </script>
+    <script>
+        /* ====== LANGUAGE TOGGLE ====== */
+        const JP = {
+            'Virgil — Gothic Canvas': 'ヴィルジル — ゴシックキャンバス',
+            'Banner': 'バナー',
+            'Winged Venus Project': 'ウィングドヴィーナスプロジェクト',
+            'The Loneliest God In The Universe': '宇宙で最も孤独な神',
+            'EN': 'JP',
+            'Artwork': 'アートワーク',
+            'Game Design': 'ゲームデザイン',
+            '© WINGEDVENUSPROJECT | Crafted with each and every feather': '© WINGEDVENUSPROJECT | すべての羽で織られし',
+            '&times;': '✕',
+            'Escape': 'エスケープ'
+        };
+
+        const btn = document.getElementById('langBtn');
+        const html = document.documentElement;
+        let current = localStorage.getItem('lang') || 'en';
+
+        function applyLang(lang) {
+            html.lang = lang;
+            btn.textContent = lang === 'ja' ? 'JP' : 'EN';
+            document.querySelectorAll('[data-text]').forEach(el => {
+                const key = el.dataset.text;
+                el.textContent = (lang === 'ja' && JP[key]) ? JP[key] : el.dataset.en;
+            });
+            localStorage.setItem('lang', lang);
+        }
+
+        /* mark original English once */
+        document.querySelectorAll('[data-text]').forEach(el => el.dataset.en = el.textContent);
+
+        btn.addEventListener('click', () => {
+            current = current === 'en' ? 'ja' : 'en';
+            applyLang(current);
+        });
+
+        /* initial load */
+        applyLang(current);
+    </script>
+</body>
+</html>
